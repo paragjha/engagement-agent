@@ -1,6 +1,7 @@
 """The judge() contract: JSON mode, temperature 0, cached, validated, never fatal."""
 
 import json
+from pathlib import Path
 
 import httpx
 import pytest
@@ -159,6 +160,40 @@ def test_groq_is_wired_the_same_way(tmp_path, monkeypatch):
     assert status == llm.OK and result.score == 0.3
     assert calls[0]["temperature"] == 0
     assert calls[0]["response_format"] == {"type": "json_object"}
+
+
+def test_cache_dir_redirects_to_tmp_under_vercel(monkeypatch):
+    """Vercel's serverless functions can only write to /tmp; the rest is read-only."""
+    monkeypatch.setenv("VERCEL", "1")
+    assert llm._default_cache_dir() == Path("/tmp") / "ea-llm-cache"
+
+
+def test_cache_dir_is_repo_relative_off_vercel(monkeypatch):
+    monkeypatch.delenv("VERCEL", raising=False)
+    assert llm._default_cache_dir() == llm.REPO_ROOT / ".cache" / "llm"
+
+
+def test_write_cache_does_not_raise_when_the_path_is_unwritable(tmp_path):
+    """Rule 0.7: caching is best-effort, never a correctness requirement.
+
+    A file sitting where `write_cache` needs a directory reproduces the same failure
+    shape as a read-only filesystem (Vercel outside /tmp), portably across OSes.
+    """
+    blocked = tmp_path / "occupied-by-a-file"
+    blocked.write_text("a directory is needed here, not a file")
+    llm.write_cache("some-key", {"a": 1}, blocked)  # must not raise
+
+
+def test_a_cache_write_failure_does_not_lose_the_answer(key, tmp_path):
+    """The model call already succeeded and validated - a broken cache_dir must not
+    throw that answer away (rule 0.7: never crash a run)."""
+    blocked = tmp_path / "occupied-by-a-file"
+    blocked.write_text("occupied")
+    calls = []
+    result, status = llm.judge("p", Answer, cache_dir=blocked,
+                               transport=_transport([_gemini_body({"verdict": "ok", "score": 0.5})], calls))
+    assert status == llm.OK
+    assert result.verdict == "ok"
 
 
 def test_a_poisoned_cache_entry_is_refetched(key, tmp_path):

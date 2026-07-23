@@ -272,3 +272,39 @@ None of these three bugs were reachable by any test written before this point, b
 them requires bytes to already exist in the real `.cache/llm/` directory — which nothing could put
 there until a real API key actually worked. That is the whole reason this walkthrough mattered
 beyond just "getting the demo working live."
+
+## Post-build — GitHub, then Vercel
+
+Pushed to GitHub (`github.com/paragjha/engagement-agent`, `main`, commit `318b628`). No `gh` CLI on
+this machine; init/commit/push instead, remote added by hand, push authenticated via Windows'
+existing Git Credential Manager token (no password or key ever passed through the assistant).
+`.env` and `runs/` stayed local, as gitignored.
+
+The user then deployed that repo to Vercel and got a platform-level 404 at the root — expected,
+since nothing in the repo was ever set up for Vercel. This is a FastAPI app (`src/ea/app.py`) meant
+to run under `uvicorn`; there was no `vercel.json`, no serverless entrypoint, and no root
+`requirements.txt` for Vercel's Python builder to find. Added the minimum needed to make it real:
+`api/index.py` (puts `src/` on `sys.path` and re-exports the existing FastAPI `app` — no new routes,
+no duplicated logic), `vercel.json` (explicit `builds`/`routes`, since this isn't a framework Vercel
+auto-detects), and a root `requirements.txt` mirroring rule 9's allowed list minus `pytest`. Verified
+by importing `api/index.py` directly and driving `GET /` and `GET /health` through `TestClient` the
+same way Vercel's runtime would invoke it, before pushing.
+
+**A real crash-on-deploy bug came out of this, not just missing plumbing.** `llm.write_cache()` sat
+outside `judge()`'s `try/except` — a read-only filesystem would raise `OSError` straight through,
+turning what rule 0.7 promises ("never crash a run") into an uncaught 500 the moment anyone
+uploaded a file and triggered a live sentiment call on the deployed app. Vercel's serverless
+functions can only write to `/tmp`; the rest of the deployed bundle is read-only. Fixed two ways:
+`write_cache()` now catches `OSError` and degrades to "this run wasn't cached" rather than losing an
+already-successfully-validated answer, and `CACHE_DIR` now resolves via `_default_cache_dir()`,
+which redirects to `/tmp/ea-llm-cache` when the Vercel-provided `VERCEL` env var is set — so caching
+still works within one warm container instead of silently no-op'ing on every single call. Four new
+tests pin both halves, including one that reproduces the read-only-path failure portably (a file
+occupying where a directory is needed) rather than relying on real OS permission semantics.
+
+**What the user still has to do on Vercel's side, since it's theirs to do:** set `GEMINI_API_KEY` /
+`GROQ_API_KEY` / `EA_PROVIDER` in Project Settings → Environment Variables if they want live
+sentiment on the deployed site — `.env` is gitignored on purpose and never reaches Vercel. Without
+it, the deployed app runs exactly as designed: every judgement falls back deterministically, nothing
+crashes, it's just not live. Then trigger a redeploy (push already lands automatically if the
+project is connected to the GitHub repo).

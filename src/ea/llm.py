@@ -25,7 +25,27 @@ from pydantic import BaseModel, ValidationError
 log = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CACHE_DIR = REPO_ROOT / ".cache" / "llm"
+
+
+def _default_cache_dir() -> Path:
+    """Where the disk cache lives absent an explicit override.
+
+    Vercel's serverless functions can only write to `/tmp` - the rest of the deployed
+    bundle is read-only. `VERCEL` is a stable, Vercel-provided env var set on every
+    deployment. Redirecting there keeps the cache actually caching (within one warm
+    container, across requests) instead of every single call falling through to
+    `write_cache`'s best-effort failure path below.
+
+    Pulled out as its own function, rather than inlined where `CACHE_DIR` is assigned,
+    so it can be tested directly without touching the live module-level `CACHE_DIR`
+    that `conftest.py`'s session-scoped fixture manages for the whole test run.
+    """
+    if os.environ.get("VERCEL"):
+        return Path("/tmp") / "ea-llm-cache"
+    return REPO_ROOT / ".cache" / "llm"
+
+
+CACHE_DIR = _default_cache_dir()
 ENV_PATH = REPO_ROOT / ".env"
 
 T = TypeVar("T", bound=BaseModel)
@@ -138,9 +158,18 @@ def read_cache(key: str, cache_dir: Path | None = None) -> dict | None:
 
 
 def write_cache(key: str, payload: dict, cache_dir: Path | None = None) -> None:
+    """Best-effort: caching is an optimization, never a correctness requirement (rule 0.7).
+
+    Called from `judge()` *after* a successful, validated model response - the caller
+    already has its answer. A read-only filesystem or a full disk must degrade to
+    "this run wasn't cached", not throw away that answer with an uncaught OSError.
+    """
     cache_dir = cache_dir if cache_dir is not None else CACHE_DIR
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    _cache_path(key, cache_dir).write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    try:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        _cache_path(key, cache_dir).write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    except OSError as exc:
+        log.warning("could not persist cache entry %s: %s", key[:8], exc)
 
 
 # --------------------------------------------------------------------------

@@ -1,0 +1,10 @@
+# Runtime dependencies for the FastAPI app (src/ea/app.py) - used both by
+# `PYTHONPATH=src python -m uvicorn ea.app:app` locally and by the Vercel deployment
+# (api/index.py, vercel.json). Matches CLAUDE.md rule 9's allowed list exactly;
+# pytest is dev-only and intentionally left out of the deployed bundle.
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+pyyaml>=6.0
+httpx>=0.27
+jinja2>=3.1
