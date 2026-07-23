@@ -1,0 +1,73 @@
+{
+  "candidate_id": "cand-0051",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "withdrawn",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-05T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-05T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Noor - we're hiring a Medical Assistant - Cardiology and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-05T16:30:58Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-06T16:30:58Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-06T16:40:58Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-07T08:06:56Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Tuesday at 2pm works for me, thank you!"
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-13T08:06:56Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I have to be honest - I accepted another offer this morning. Thank you for everything."
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-13T08:11:56Z",
+      "type": "withdrawal",
+      "stage": "screen",
+      "outcome": "candidate_withdrew"
+    }
+  ]
+}

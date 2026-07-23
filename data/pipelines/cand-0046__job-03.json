@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cand-0046",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-04-21T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-04-21T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Grace - we're hiring a Medical Assistant - Cardiology and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-04-21T10:41:40Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Appreciate you thinking of me. I'm open to hearing about it, what does the shift pattern look like?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-04-22T10:41:40Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-04-22T10:51:40Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-04-22T13:28:20Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-08T16:20:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Checking in! I'm ready whenever you are, happy to do another round."
+    }
+  ]
+}

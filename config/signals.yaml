@@ -1,0 +1,21 @@
+# Tuned 2026-07-16 (Phase 3) against the gold set, per PLAN.md §3.4's instruction that
+# a missed bar is fixed by tuning weights. Wiring `last_sentiment` in put all 6 signals
+# in the denominator for the first time, which pushed median lead to -11.4d - worse than
+# the naive 7-day rule. Sum stays 100. §2.4's starting values are in brackets.
+# 321 of the sum-100 weightings swept clear the bar, so this sits on a plateau, not a spike.
+weights:                    # sum used for 0-100 score
+  days_since_inbound_norm: 34   # [30] silence measured against the candidate's own pace
+  reply_latency_trend: 28       # [25] the open, unanswered gap - the other half of silence
+  stage_dwell_ratio: 20         # [15] the corroborating signal that turns silence red
+  message_length_trend: 5       # [10] can only fire with >=4 inbound msgs (§3.1's windows)
+  last_sentiment: 10            # [15] tone at the last message is weak next to silence,
+                                #      and it is the only signal that can be unavailable
+  interview_noshow: 3           # [5]  binary and rare
+bands: {green: [0, 39], amber: [40, 69], red: [70, 100]}
+nudge_policy:
+  max_nudges_per_candidate: 3
+  min_days_between_nudges: 4
+  quiet_hours_utc: [20, 7]
+  skip_weekends: true
+cold_start:                 # candidate has < 2 inbound messages
+  use_cohort_median_latency_hours: 24

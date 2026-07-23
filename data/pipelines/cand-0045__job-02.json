@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cand-0045",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-06T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-06T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Farah - we're hiring a Physical Therapist - Outpatient and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-06T11:49:22Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-07T11:49:22Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-07T11:59:22Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-07T15:43:45Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-18T16:20:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Checking in! I'm ready whenever you are, happy to do another round."
+    }
+  ]
+}

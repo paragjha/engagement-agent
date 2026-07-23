@@ -1,0 +1,93 @@
+{
+  "candidate_id": "cand-0032",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-01T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-01T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hello Marcus, I'm recruiting for a Registered Nurse - ICU role and would love to tell you about the team. Any interest?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-01T10:18:51Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Appreciate you thinking of me. I'm open to hearing about it, what does the shift pattern look like?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-04T10:18:51Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-04T10:28:51Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-05T09:24:15Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-07T09:24:15Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Quick one - what's your earliest available start date?"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-08T12:10:28Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Sorry for the slow reply, it's been a week. Probably mid-July?"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-11T10:41:55Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Just checking in on my note from last week - still interested in moving forward?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-18T10:41:55Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Marcus, wanted to make sure this didn't get buried. Are you still keen on the Registered Nurse - ICU role?"
+    }
+  ]
+}

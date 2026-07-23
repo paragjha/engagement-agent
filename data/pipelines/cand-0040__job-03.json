@@ -1,0 +1,97 @@
+{
+  "candidate_id": "cand-0040",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "interview_1",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-04T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-04T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Caleb! I came across your profile and thought of our Medical Assistant - Cardiology opening. Do you have 15 minutes this week?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-04T15:53:45Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-05T15:53:45Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-05T16:03:45Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-06T09:52:31Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-08T09:52:31Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-08T13:52:31Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "no_show"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-12T09:50:43Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Just checking in on my note from last week - still interested in moving forward?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-18T09:50:43Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Caleb, wanted to make sure this didn't get buried. Are you still keen on the Medical Assistant - Cardiology role?"
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-25T09:50:43Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Following up here - happy to answer anything that's on your mind."
+    }
+  ]
+}

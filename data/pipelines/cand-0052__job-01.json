@@ -1,0 +1,73 @@
+{
+  "candidate_id": "cand-0052",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "withdrawn",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-05T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-05T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hello Sam, I'm recruiting for a Registered Nurse - ICU role and would love to tell you about the team. Any interest?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-05T16:29:40Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Appreciate you thinking of me. I'm open to hearing about it, what does the shift pattern look like?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-06T16:29:40Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-06T16:39:40Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-07T09:04:21Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-14T09:04:21Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I've decided to stay at my current hospital, so I'd like to withdraw. Appreciate your time!"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-14T09:09:21Z",
+      "type": "withdrawal",
+      "stage": "screen",
+      "outcome": "candidate_withdrew"
+    }
+  ]
+}

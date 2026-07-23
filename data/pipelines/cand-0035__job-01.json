@@ -1,0 +1,106 @@
+{
+  "candidate_id": "cand-0035",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "interview_1",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-04T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-04T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Elena - we're hiring a Registered Nurse - ICU and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-04T12:24:48Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-05T12:24:48Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-05T12:34:48Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-05T16:54:36Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-08T16:54:36Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-08T18:54:36Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-11T16:54:36Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great speaking with you. Any questions that came up after our call?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-13T08:33:01Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "It was fine. I need to think about the commute honestly."
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-18T08:42:05Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Just checking in on my note from last week - still interested in moving forward?"
+    },
+    {
+      "id": 12,
+      "ts": "2026-05-25T08:42:05Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Elena, wanted to make sure this didn't get buried. Are you still keen on the Registered Nurse - ICU role?"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "candidate_id": "cand-0030",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-04-30T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-04-30T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Yusuf! I came across your profile and thought of our Physical Therapist - Outpatient opening. Do you have 15 minutes this week?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-04-30T10:59:52Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-01T10:59:52Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-01T11:09:52Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-04T09:49:20Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Tuesday at 2pm works for me, thank you!"
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-06T09:49:20Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Quick one - what's your earliest available start date?"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-08T09:47:44Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Sorry for the slow reply, it's been a week. Probably mid-July?"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-11T11:36:07Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Just checking in on my note from last week - still interested in moving forward?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-15T11:36:07Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Yusuf, wanted to make sure this didn't get buried. Are you still keen on the Physical Therapist - Outpatient role?"
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-20T11:36:07Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Following up here - happy to answer anything that's on your mind."
+    }
+  ]
+}

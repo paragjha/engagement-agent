@@ -1,0 +1,42 @@
+{
+  "candidate_id": "cand-0055",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "sourced",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-06-03T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-06-03T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Malik! I came across your profile and thought of our Medical Assistant - Cardiology opening. Do you have 15 minutes this week?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-06-04T14:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Maybe - can you send details?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-04T16:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Of course, here's the unit overview and shift pattern. Happy to talk it through."
+    }
+  ]
+}

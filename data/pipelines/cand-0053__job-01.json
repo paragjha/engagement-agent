@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cand-0053",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-06-02T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-06-02T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hello Iris, I'm recruiting for a Registered Nurse - ICU role and would love to tell you about the team. Any interest?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-06-02T11:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-03T11:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 5,
+      "ts": "2026-06-03T15:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I'm traveling till the 20th and won't have signal - I'll respond after that. Still very interested!"
+    },
+    {
+      "id": 6,
+      "ts": "2026-06-03T17:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "No problem at all, enjoy the trip. I'll reach out after the 20th."
+    },
+    {
+      "id": 7,
+      "ts": "2026-06-03T17:15:00Z",
+      "type": "stage_change",
+      "stage": "screen"
+    }
+  ]
+}

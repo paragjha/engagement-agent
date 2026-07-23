@@ -1,0 +1,106 @@
+{
+  "candidate_id": "cand-0034",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "interview_1",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-04T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-04T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Devon! I came across your profile and thought of our Medical Assistant - Cardiology opening. Do you have 15 minutes this week?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-04T13:10:04Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Appreciate you thinking of me. I'm open to hearing about it, what does the shift pattern look like?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-05T13:10:04Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-05T13:20:04Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-05T18:25:08Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-08T18:25:08Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-08T20:25:08Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-11T18:25:08Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for making time today - how did the conversation feel from your side?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-13T11:05:41Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "It was fine. I need to think about the commute honestly."
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-15T16:27:52Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Just checking in on my note from last week - still interested in moving forward?"
+    },
+    {
+      "id": 12,
+      "ts": "2026-05-21T16:27:52Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Devon, wanted to make sure this didn't get buried. Are you still keen on the Medical Assistant - Cardiology role?"
+    }
+  ]
+}

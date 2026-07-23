@@ -1,0 +1,79 @@
+{
+  "candidate_id": "cand-0043",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "interview_1",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-04-28T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-04-28T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hello Leah, I'm recruiting for a Medical Assistant - Cardiology role and would love to tell you about the team. Any interest?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-04-28T10:39:10Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-04-29T10:39:10Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-04-29T10:49:10Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-04-29T13:23:20Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-01T13:23:20Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-01T16:23:20Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-11T16:20:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Checking in! I'm ready whenever you are, happy to do another round."
+    }
+  ]
+}

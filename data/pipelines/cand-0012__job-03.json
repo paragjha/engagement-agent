@@ -1,0 +1,139 @@
+{
+  "candidate_id": "cand-0012",
+  "job_id": "job-03",
+  "job_title": "Medical Assistant - Cardiology",
+  "current_stage": "hired",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-04-29T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-04-29T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Ivan! I came across your profile and thought of our Medical Assistant - Cardiology opening. Do you have 15 minutes this week?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-04-29T13:06:23Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Appreciate you thinking of me. I'm open to hearing about it, what does the shift pattern look like?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-04-30T13:06:23Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-04-30T13:16:23Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-04-30T18:17:46Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-04T18:17:46Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-04T20:17:46Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-05T18:17:46Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for making time today - how did the conversation feel from your side?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-06T09:19:09Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I enjoyed it a lot - I'd be excited to keep going."
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-08T09:19:09Z",
+      "type": "stage_change",
+      "stage": "interview_2"
+    },
+    {
+      "id": 12,
+      "ts": "2026-05-11T09:19:09Z",
+      "type": "interview",
+      "stage": "interview_2",
+      "outcome": "completed"
+    },
+    {
+      "id": 13,
+      "ts": "2026-05-13T09:19:09Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "extended"
+    },
+    {
+      "id": 14,
+      "ts": "2026-05-13T09:34:09Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "The team would like to move forward - I've sent the offer details over. Take your time reviewing it."
+    },
+    {
+      "id": 15,
+      "ts": "2026-05-13T14:35:33Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Yes! I'm in. Please send the paperwork whenever you're ready."
+    },
+    {
+      "id": 16,
+      "ts": "2026-05-13T17:35:33Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "accepted"
+    },
+    {
+      "id": 17,
+      "ts": "2026-05-13T17:40:33Z",
+      "type": "stage_change",
+      "stage": "hired"
+    }
+  ]
+}

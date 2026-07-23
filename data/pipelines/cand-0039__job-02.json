@@ -1,0 +1,88 @@
+{
+  "candidate_id": "cand-0039",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "interview_1",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-08T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-08T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Nadia - we're hiring a Physical Therapist - Outpatient and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-08T15:24:18Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-11T15:24:18Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-11T15:34:18Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-12T09:53:36Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-14T09:53:36Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-14T13:53:36Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "no_show"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-18T09:58:36Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Just checking in on my note from last week - still interested in moving forward?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-25T09:58:36Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Nadia, wanted to make sure this didn't get buried. Are you still keen on the Physical Therapist - Outpatient role?"
+    }
+  ]
+}

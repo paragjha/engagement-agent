@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cand-0056",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-06-08T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-06-08T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hello Jenna, I'm recruiting for a Registered Nurse - ICU role and would love to tell you about the team. Any interest?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-06-08T11:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-09T11:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 5,
+      "ts": "2026-06-09T16:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "ok"
+    },
+    {
+      "id": 6,
+      "ts": "2026-06-09T17:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Booked - calendar invite is on its way."
+    },
+    {
+      "id": 7,
+      "ts": "2026-06-09T17:15:00Z",
+      "type": "stage_change",
+      "stage": "screen"
+    }
+  ]
+}

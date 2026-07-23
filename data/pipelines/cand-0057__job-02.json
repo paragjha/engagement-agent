@@ -1,0 +1,57 @@
+{
+  "candidate_id": "cand-0057",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-25T09:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-25T09:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Ravi - we're hiring a Physical Therapist - Outpatient and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-25T12:00:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-25T13:00:00Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-06-05T18:30:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "One more thing before the weekend - can you confirm your license number when you get a chance?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-06-08T08:40:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Morning! Sure - it's RN-4471209. Anything else you need?"
+    }
+  ]
+}

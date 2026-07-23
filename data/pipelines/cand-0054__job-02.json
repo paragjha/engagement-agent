@@ -1,0 +1,42 @@
+{
+  "candidate_id": "cand-0054",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "sourced",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-28T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-06-01T08:00:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "bulk",
+      "text": "This month at Cedar Health: 40 new openings, our nurse residency program, and a note from our CNO."
+    },
+    {
+      "id": 3,
+      "ts": "2026-06-05T08:00:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "bulk",
+      "text": "Newsletter: shift bonuses are back for summer, plus three ways to grow your clinical career with us."
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-09T08:00:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "bulk",
+      "text": "This month at Cedar Health: 40 new openings, our nurse residency program, and a note from our CNO."
+    }
+  ]
+}

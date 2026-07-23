@@ -1,0 +1,139 @@
+{
+  "candidate_id": "cand-0023",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "hired",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-04-29T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-04-29T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Iris! I came across your profile and thought of our Physical Therapist - Outpatient opening. Do you have 15 minutes this week?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-01T14:05:42Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-04T14:05:42Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-04T14:15:42Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-07T09:16:25Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-11T09:16:25Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-11T11:16:25Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-12T09:16:25Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for making time today - how did the conversation feel from your side?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-14T15:17:07Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I enjoyed it a lot - I'd be excited to keep going."
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-18T15:17:07Z",
+      "type": "stage_change",
+      "stage": "interview_2"
+    },
+    {
+      "id": 12,
+      "ts": "2026-05-21T15:17:07Z",
+      "type": "interview",
+      "stage": "interview_2",
+      "outcome": "completed"
+    },
+    {
+      "id": 13,
+      "ts": "2026-05-25T15:17:07Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "extended"
+    },
+    {
+      "id": 14,
+      "ts": "2026-05-25T15:32:07Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "The team would like to move forward - I've sent the offer details over. Take your time reviewing it."
+    },
+    {
+      "id": 15,
+      "ts": "2026-05-28T09:32:50Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I've reviewed the offer and I'm accepting - thank you so much!"
+    },
+    {
+      "id": 16,
+      "ts": "2026-05-28T12:32:50Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "accepted"
+    },
+    {
+      "id": 17,
+      "ts": "2026-05-28T12:37:50Z",
+      "type": "stage_change",
+      "stage": "hired"
+    }
+  ]
+}

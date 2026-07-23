@@ -1,0 +1,139 @@
+{
+  "candidate_id": "cand-0010",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "hired",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-04-20T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-04-20T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hello Caleb, I'm recruiting for a Registered Nurse - ICU role and would love to tell you about the team. Any interest?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-04-20T12:42:18Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi! Yes, I'm interested - the schedule is what matters most to me. When can we talk?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-04-21T12:42:18Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-04-21T12:52:18Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-04-21T17:29:36Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-04-24T17:29:36Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-04-24T19:29:36Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-04-27T17:29:36Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for making time today - how did the conversation feel from your side?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-04-28T09:06:54Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "It went really well, the unit sounds like a great fit. What are the next steps?"
+    },
+    {
+      "id": 11,
+      "ts": "2026-04-30T09:06:54Z",
+      "type": "stage_change",
+      "stage": "interview_2"
+    },
+    {
+      "id": 12,
+      "ts": "2026-05-03T09:06:54Z",
+      "type": "interview",
+      "stage": "interview_2",
+      "outcome": "completed"
+    },
+    {
+      "id": 13,
+      "ts": "2026-05-05T09:06:54Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "extended"
+    },
+    {
+      "id": 14,
+      "ts": "2026-05-05T09:21:54Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "The team would like to move forward - I've sent the offer details over. Take your time reviewing it."
+    },
+    {
+      "id": 15,
+      "ts": "2026-05-05T13:59:13Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Yes! I'm in. Please send the paperwork whenever you're ready."
+    },
+    {
+      "id": 16,
+      "ts": "2026-05-05T16:59:13Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "accepted"
+    },
+    {
+      "id": 17,
+      "ts": "2026-05-05T17:04:13Z",
+      "type": "stage_change",
+      "stage": "hired"
+    }
+  ]
+}

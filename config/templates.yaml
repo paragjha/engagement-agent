@@ -1,0 +1,54 @@
+# Safe fallback nudges (PLAN.md §3.3). A draft that fails the guardrail post-checks
+# twice lands here, so these must be correct by construction: no deadlines, no money,
+# no invented news, no claims about the process. Placeholders are filled in code and
+# are limited to facts already in the pipeline file.
+#
+# Available placeholders: {first_name} {job_title} {stage} {days_quiet}
+# Bodies use folded scalars (`>-`), not literal ones (`|`): folding joins each
+# paragraph into a single line and keeps blank lines as breaks, so the text wraps to
+# the reader's width instead of carrying our editor's line endings into their inbox.
+email:
+  default:
+    subject: "Quick check-in about the {job_title} role"
+    body: >-
+      Hi {first_name},
+
+
+      I wanted to check in on the {job_title} role - I know things get busy, so no
+      pressure at all.
+
+
+      If you're still interested, just reply with a line and I'll pick it back up from
+      there. If the timing isn't right, tell me and I'll close this out with no hard
+      feelings.
+
+
+      Thanks either way.
+  post_interview:
+    subject: "Following up after your interview - {job_title}"
+    body: >-
+      Hi {first_name},
+
+
+      Following up on the {job_title} process - I don't want to leave you without a
+      next step.
+
+
+      If you'd like to keep going, just reply and I'll sort out what's next. If you'd
+      rather stop here, that's completely fine - just say the word.
+
+
+      Thanks for your time so far.
+sms:
+  default:
+    subject: ""
+    body: >-
+      Hi {first_name}, checking in about the {job_title} role - no pressure either
+      way. Reply with a line if you'd like to keep going, or tell me to close it out
+      and I will. Thanks!
+  post_interview:
+    subject: ""
+    body: >-
+      Hi {first_name}, following up on the {job_title} process so you're not left
+      without a next step. Happy to keep going, or to close it out if you'd rather -
+      just let me know. Thanks!

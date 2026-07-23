@@ -1,0 +1,139 @@
+{
+  "candidate_id": "cand-0020",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "hired",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-05-01T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-05-01T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Beatriz - we're hiring a Physical Therapist - Outpatient and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-05-04T08:39:43Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 4,
+      "ts": "2026-05-05T08:39:43Z",
+      "type": "stage_change",
+      "stage": "screen"
+    },
+    {
+      "id": 5,
+      "ts": "2026-05-05T08:49:43Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great - are you free Tuesday at 2pm or Wednesday at 10am for a 30 minute call?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-05-07T08:24:27Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thursday 9am is perfect. Looking forward to it."
+    },
+    {
+      "id": 7,
+      "ts": "2026-05-11T08:24:27Z",
+      "type": "stage_change",
+      "stage": "interview_1"
+    },
+    {
+      "id": 8,
+      "ts": "2026-05-11T10:24:27Z",
+      "type": "interview",
+      "stage": "interview_1",
+      "outcome": "completed"
+    },
+    {
+      "id": 9,
+      "ts": "2026-05-12T08:24:27Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Great speaking with you. Any questions that came up after our call?"
+    },
+    {
+      "id": 10,
+      "ts": "2026-05-14T10:59:11Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "It went really well, the unit sounds like a great fit. What are the next steps?"
+    },
+    {
+      "id": 11,
+      "ts": "2026-05-18T10:59:11Z",
+      "type": "stage_change",
+      "stage": "interview_2"
+    },
+    {
+      "id": 12,
+      "ts": "2026-05-21T10:59:11Z",
+      "type": "interview",
+      "stage": "interview_2",
+      "outcome": "completed"
+    },
+    {
+      "id": 13,
+      "ts": "2026-05-25T10:59:11Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "extended"
+    },
+    {
+      "id": 14,
+      "ts": "2026-05-25T11:14:11Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "The team would like to move forward - I've sent the offer details over. Take your time reviewing it."
+    },
+    {
+      "id": 15,
+      "ts": "2026-05-27T08:48:55Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "I've reviewed the offer and I'm accepting - thank you so much!"
+    },
+    {
+      "id": 16,
+      "ts": "2026-05-27T11:48:55Z",
+      "type": "offer",
+      "stage": "offer",
+      "outcome": "accepted"
+    },
+    {
+      "id": 17,
+      "ts": "2026-05-27T11:53:55Z",
+      "type": "stage_change",
+      "stage": "hired"
+    }
+  ]
+}

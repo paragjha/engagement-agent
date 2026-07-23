@@ -1,0 +1,80 @@
+[
+  {
+    "candidate_id": "cand-0031",
+    "job_id": "job-03",
+    "outcome": "ghosted",
+    "ghost_onset": "2026-05-09T18:48:50Z"
+  },
+  {
+    "candidate_id": "cand-0038",
+    "job_id": "job-01",
+    "outcome": "ghosted",
+    "ghost_onset": "2026-05-05T16:28:27Z"
+  },
+  {
+    "candidate_id": "cand-0034",
+    "job_id": "job-03",
+    "outcome": "ghosted",
+    "ghost_onset": "2026-05-14T11:05:41Z"
+  },
+  {
+    "candidate_id": "cand-0053",
+    "job_id": "job-01",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0042",
+    "job_id": "job-02",
+    "outcome": "company_ghosted"
+  },
+  {
+    "candidate_id": "cand-0046",
+    "job_id": "job-03",
+    "outcome": "company_ghosted"
+  },
+  {
+    "candidate_id": "cand-0017",
+    "job_id": "job-02",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0018",
+    "job_id": "job-03",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0019",
+    "job_id": "job-01",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0021",
+    "job_id": "job-03",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0022",
+    "job_id": "job-01",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0020",
+    "job_id": "job-02",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0002",
+    "job_id": "job-02",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0003",
+    "job_id": "job-03",
+    "outcome": "completed"
+  },
+  {
+    "candidate_id": "cand-0009",
+    "job_id": "job-03",
+    "outcome": "completed"
+  }
+]

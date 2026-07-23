@@ -1,0 +1,66 @@
+{
+  "candidate_id": "cand-0058",
+  "job_id": "job-01",
+  "job_title": "Registered Nurse - ICU",
+  "current_stage": "screen",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 3,
+      "ts": "2026-06-05T12:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Thanks for reaching out, I'd love to hear more!"
+    },
+    {
+      "id": 1,
+      "ts": "2026-06-05T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 5,
+      "ts": "2026-06-08T15:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Tuesday at 2pm works for me, thank you!"
+    },
+    {
+      "id": 2,
+      "ts": "2026-06-05T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Hi Otto - we're hiring a Registered Nurse - ICU and your background lines up well. Would you be open to a quick chat?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-08T12:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-08T12:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Wonderful. I have Thursday morning open, does 9am work on your end?"
+    },
+    {
+      "id": 6,
+      "ts": "2026-06-08T15:25:00Z",
+      "type": "stage_change",
+      "stage": "screen"
+    }
+  ]
+}

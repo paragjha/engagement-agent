@@ -1,0 +1,42 @@
+{
+  "candidate_id": "cand-0001",
+  "job_id": "job-02",
+  "job_title": "Physical Therapist - Outpatient",
+  "current_stage": "sourced",
+  "do_not_contact": false,
+  "events": [
+    {
+      "id": 1,
+      "ts": "2026-06-02T08:00:00Z",
+      "type": "stage_change",
+      "stage": "sourced"
+    },
+    {
+      "id": 2,
+      "ts": "2026-06-02T08:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Since we're already talking about the ICU role - would you also consider our Physical Therapist - Outpatient opening?"
+    },
+    {
+      "id": 3,
+      "ts": "2026-06-02T14:05:00Z",
+      "type": "message",
+      "direction": "inbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "Interesting! Let me focus on the first one and come back to this."
+    },
+    {
+      "id": 4,
+      "ts": "2026-06-08T14:05:00Z",
+      "type": "message",
+      "direction": "outbound",
+      "channel": "email",
+      "kind": "personal",
+      "text": "No rush - the Physical Therapist - Outpatient req is still open if you want to look."
+    }
+  ]
+}
