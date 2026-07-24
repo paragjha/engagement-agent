@@ -24,14 +24,19 @@ from pydantic import ValidationError
 
 from ea import nudge as nudge_module
 from ea import report, sentiment
+from ea.backtest import run_backtest
 from ea.schemas import Pipeline
-from ea.score import DEFAULT_CONFIG_PATH, load_config, score_all
+from ea.score import DEFAULT_CONFIG_PATH, REPO_ROOT, load_config, load_pipelines, score_all
 
 log = logging.getLogger(__name__)
 UTC = timezone.utc
 
 # §1: the CSV adapter's columns, exactly as specified. No others are accepted.
 CSV_COLUMNS = ["candidate_id", "job_id", "ts", "type", "direction", "channel", "kind", "stage", "text"]
+
+DEMO_PIPELINES_DIR = REPO_ROOT / "demo" / "pipelines"
+GOLD_PIPELINES_DIR = REPO_ROOT / "data" / "pipelines"
+GOLD_LABELS_PATH = REPO_ROOT / "data" / "gold_labels.json"
 
 app = FastAPI(title="Engagement Agent", docs_url="/docs")
 
@@ -208,8 +213,8 @@ input[type=date]{font-family:var(--mono);font-size:12px;height:32px;padding:0 10
     <div id="err"></div>
   </div>
 
-  <p class="api">POST the same body to <code>/run</code> &middot;
-    webhook stub at <code>/ingest</code></p>
+  <p class="api">Want to see it pre-loaded? &rarr; <a href="/demo">/demo</a><br>
+    POST the same body to <code>/run</code> &middot; webhook stub at <code>/ingest</code></p>
 </div>
 <script>
 const file = document.getElementById('f'), go = document.getElementById('go'),
@@ -235,6 +240,41 @@ go.onclick = async () => {
 def index() -> HTMLResponse:
     """§5 Phase 4: upload JSON or CSV -> run -> dashboard."""
     return HTMLResponse(_UPLOAD_PAGE)
+
+
+@app.get("/demo", response_class=HTMLResponse)
+def demo(live: bool = Query(default=False, description="use a live LLM key if one is configured")) -> HTMLResponse:
+    """The curated 15-candidate demo (demo/), pre-scored - no upload needed.
+
+    Not part of PLAN.md §1 - added post-build so the deployed link can go straight to
+    a working dashboard for a live audience, instead of a blank upload form.
+
+    `live` defaults to False on purpose. Vercel's serverless functions have a hard
+    execution-time limit; the demo set has 52 inbound messages, and 52 sequential LLM
+    calls in one request risks timing out mid-demo - the single worst failure mode for
+    a page whose entire job is "click it and it just works". Pass `?live=1` once a key
+    is configured in Vercel and you've confirmed the timing is fine for your plan tier.
+
+    The backtest badge is computed live, for real, on every request - but only over
+    the deterministic signals (no LLM, no network, matching what `--backtest-dir`
+    already proves offline), so it can never quietly drift from what the code actually
+    produces the way a hardcoded number could.
+    """
+    pipelines = load_pipelines(DEMO_PIPELINES_DIR)
+    config = load_config(DEFAULT_CONFIG_PATH)
+    as_of = _latest_event(pipelines)
+
+    index = sentiment.judge_dataset(pipelines) if live else None
+    scores = score_all(pipelines, as_of, config, index)
+    drafts = nudge_module.draft_queue(pipelines, scores, config, as_of)
+
+    backtest_report = None
+    if GOLD_PIPELINES_DIR.exists() and GOLD_LABELS_PATH.exists():
+        backtest_report = run_backtest(GOLD_PIPELINES_DIR, GOLD_LABELS_PATH, config, as_of)
+
+    view = report.build_view(pipelines, scores, config, as_of, backtest_report,
+                             drafts=drafts, sentiment_index=index)
+    return HTMLResponse(report.render_dashboard(view))
 
 
 @app.post("/run", response_class=HTMLResponse)

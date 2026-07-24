@@ -265,3 +265,48 @@ def test_ingest_does_not_persist(client, tmp_path):
     assert response.status_code == 200
     assert "not persisted" in response.json()["note"]
     assert not list(PIPELINES_DIR.glob("cand-9999*")), "the stub must not write to the dataset"
+
+
+# --- GET /demo --------------------------------------------------------------
+#
+# Not part of PLAN.md §1 - added post-build so a shared link opens straight to a
+# working dashboard, no upload step, for live demos.
+
+def test_demo_renders_without_an_upload(client):
+    response = client.get("/demo")
+    assert response.status_code == 200
+    assert "At-risk queue" in response.text
+
+
+def test_demo_defaults_to_offline_and_never_calls_a_live_model(client, monkeypatch):
+    """The one thing this route cannot be allowed to do is hang mid-demo.
+
+    52 sequential LLM calls in a single request risks Vercel's execution-time limit;
+    `live` defaults to False specifically so the shared link is always fast and always
+    works, regardless of whether a key is configured in the deployment.
+    """
+    def explode(*a, **k):
+        raise AssertionError("GET /demo must not call the LLM unless ?live=1")
+    monkeypatch.setattr("ea.sentiment.llm.judge", explode)
+    response = client.get("/demo")
+    assert response.status_code == 200
+
+
+def test_demo_shows_the_curated_cast(client):
+    """Sarah, Jonah and Devon red; Ivan and Grace waiting on you (see demo/README_DEMO.md)."""
+    html = client.get("/demo").text
+    for candidate_id in ("cand-0031", "cand-0038", "cand-0034"):
+        assert candidate_id in html
+    assert "Waiting on YOU" in html
+
+
+def test_demo_badge_cites_the_full_gold_set_not_just_the_quested_subset(client):
+    """The badge claims accuracy "on the gold set" - it has to measure the full 60,
+    not the 15 on screen, or a 3-ghost sample would swing the numbers it's citing."""
+    html = client.get("/demo").text
+    assert "15/15" in html
+    assert "Backtested" in html
+
+
+def test_demo_is_linked_from_the_upload_page(client):
+    assert '/demo' in client.get("/").text

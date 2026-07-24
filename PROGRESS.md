@@ -308,3 +308,26 @@ sentiment on the deployed site — `.env` is gitignored on purpose and never rea
 it, the deployed app runs exactly as designed: every judgement falls back deterministically, nothing
 crashes, it's just not live. Then trigger a redeploy (push already lands automatically if the
 project is connected to the GitHub repo).
+
+Confirmed fixed against the live deployment itself, not just locally: `GET /` renders the real
+upload page and `GET /health` returns `{"status":"ok"}` on `engagement-agent-one.vercel.app`.
+
+## Post-build — a bookmarkable demo link
+
+The user wanted a link they could open directly in front of an audience, pre-loaded with the
+curated cast, instead of live-uploading a file mid-demo (they'd hit `events.0.id: Field required`
+on a hand-made `all_pipelines.json` - not worth chasing, since the real ask was a better path
+entirely). Added `GET /demo` to `app.py`: not part of PLAN.md §1, added post-build for exactly this.
+
+It scores `demo/pipelines/` (bundled in the deployment, no upload needed) and defaults `live=False`
+- deliberately. The demo set has 52 inbound messages; 52 sequential LLM calls in one HTTP request
+risks hitting Vercel's execution-time limit, and a shared demo link hanging mid-presentation is the
+one failure mode worth designing around first. `?live=1` opts in once a key is configured and the
+timing's been checked. The accuracy badge is computed for real on every request, over the full
+60-candidate gold set - deterministic signals only, no LLM, so it can't drift from what the code
+actually proves the way a hardcoded number could, and costs nothing to compute (~50ms, no network).
+Timed end-to-end through the actual `api/index.py` entrypoint: **2.7s, 79KB, zero LLM calls.**
+
+Linked from the upload page's footer too, so `/demo` is discoverable from either entry point.
+241 tests passing (5 new, including one that monkeypatches `llm.judge` to raise if ever called
+without `?live=1` - the route's core safety property, enforced, not just asserted by inspection).
