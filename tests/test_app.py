@@ -179,7 +179,7 @@ def test_uploading_a_csv_returns_a_dashboard(client):
     response = client.post("/run?filename=export.csv&as_of=2026-06-15", content=csv_text,
                            headers={"content-type": "text/plain"})
     assert response.status_code == 200
-    assert "At-risk queue" in response.text
+    assert "Going cold" in response.text  # P2-14: the bucket's one name, page title included
     assert "cand-1" in response.text
 
 
@@ -275,7 +275,7 @@ def test_ingest_does_not_persist(client, tmp_path):
 def test_demo_renders_without_an_upload(client):
     response = client.get("/demo")
     assert response.status_code == 200
-    assert "At-risk queue" in response.text
+    assert "Going cold" in response.text  # P2-14: the bucket's one name, page title included
 
 
 def test_demo_defaults_to_offline_and_never_calls_a_live_model(client, monkeypatch):
@@ -340,4 +340,9 @@ def test_demo_badge_is_the_real_deterministic_only_number_not_the_pitch_notes_fi
     assert "<b>15/15</b> ghosts" in html
     assert "<b>6%</b>" in html
     assert "<b>91%</b>" in html
-    assert "-4.6d" in html
+    # P0-2: a bare "-4.6d" reads as "found out 4.6 days too late" to a lay reader -
+    # reframed as a positive days-to-detect figure plus an explicit comparison
+    # sentence, with the same underlying (unchanged) metric driving both.
+    assert "-4.6d" not in html
+    assert 'class="m win">4.6d</td>' in html
+    assert "detects ghosts 1.8 days sooner than the naive rule" in html

@@ -15,7 +15,7 @@ import csv
 import io
 import json
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Iterable
 
 from fastapi import Body, FastAPI, HTTPException, Query, Request
@@ -36,10 +36,36 @@ UTC = timezone.utc
 CSV_COLUMNS = ["candidate_id", "job_id", "ts", "type", "direction", "channel", "kind", "stage", "text"]
 
 DEMO_PIPELINES_DIR = REPO_ROOT / "demo" / "pipelines"
+DEMO_SENTIMENT_FIXTURE = REPO_ROOT / "demo" / "sentiment_fixture.json"
 GOLD_PIPELINES_DIR = REPO_ROOT / "data" / "pipelines"
 GOLD_LABELS_PATH = REPO_ROOT / "data" / "gold_labels.json"
 
 app = FastAPI(title="Engagement Agent", docs_url="/docs")
+
+
+def load_demo_sentiment_fixture() -> dict[tuple[str, str], dict] | None:
+    """Real sentiment judgements for demo/pipelines, computed once and checked in.
+
+    Not a mock and not invented data (rule: never fabricate scores or copy) - this is
+    the genuine output of a live Groq call against every one of the demo set's 52
+    inbound messages, captured on 2026-07-24 and saved so `/demo`'s default (`live=
+    False`) path can show real, correct judgements - including Iris's "traveling till
+    the 20th" snooze - with zero LLM calls and zero timeout risk at request time.
+    Regenerate with the snippet in demo/README_DEMO.md if demo/pipelines ever changes.
+    """
+    if not DEMO_SENTIMENT_FIXTURE.exists():
+        return None
+    raw = json.loads(DEMO_SENTIMENT_FIXTURE.read_text(encoding="utf-8"))
+    index = {}
+    for key, bundle in raw.items():
+        candidate_id, _, job_id = key.partition("__")
+        index[(candidate_id, job_id)] = {
+            "risk": {int(event_id): risk for event_id, risk in bundle["risk"].items()},
+            "snooze": {int(event_id): date.fromisoformat(iso)
+                      for event_id, iso in bundle["snooze"].items()},
+            "statuses": bundle["statuses"],
+        }
+    return index
 
 
 # --------------------------------------------------------------------------
@@ -244,17 +270,21 @@ def index() -> HTMLResponse:
 
 
 @app.get("/demo", response_class=HTMLResponse)
-def demo(live: bool = Query(default=False, description="use a live LLM key if one is configured")) -> HTMLResponse:
+def demo(live: bool = Query(default=False, description="call the LLM live instead of using the checked-in fixture")) -> HTMLResponse:
     """The curated 15-candidate demo (demo/), pre-scored - no upload needed.
 
     Not part of PLAN.md §1 - added post-build so the deployed link can go straight to
     a working dashboard for a live audience, instead of a blank upload form.
 
-    `live` defaults to False on purpose. Vercel's serverless functions have a hard
-    execution-time limit; the demo set has 52 inbound messages, and 52 sequential LLM
-    calls in one request risks timing out mid-demo - the single worst failure mode for
-    a page whose entire job is "click it and it just works". Pass `?live=1` once a key
-    is configured in Vercel and you've confirmed the timing is fine for your plan tier.
+    `live` defaults to False, and that no longer means "no sentiment" - it means "use
+    demo/sentiment_fixture.json", a real Groq judgement of all 52 demo-set messages,
+    computed once and checked in (see load_demo_sentiment_fixture). Iris's "traveling
+    till the 20th" snooze is genuinely detected from it, with zero LLM calls and zero
+    timeout risk at request time: Vercel's serverless functions have a hard execution
+    limit, and 52 sequential live calls in one request risks hanging mid-demo - the
+    one failure mode most worth designing against for a link whose entire job is
+    "click it and it just works". `?live=1` calls the LLM for real instead, for
+    checking the live path itself still works; the fixture is what a shared link uses.
 
     The backtest badge is computed live, for real, on every request - but only over
     the deterministic signals (no LLM, no network), so it can never quietly drift from
@@ -277,7 +307,10 @@ def demo(live: bool = Query(default=False, description="use a live LLM key if on
     config = load_config(DEFAULT_CONFIG_PATH)
     as_of = GOLD_SET_NOW
 
-    index = sentiment.judge_dataset(pipelines) if live else None
+    if live:
+        index = sentiment.judge_dataset(pipelines)
+    else:
+        index = load_demo_sentiment_fixture()
     scores = score_all(pipelines, as_of, config, index)
     drafts = nudge_module.draft_queue(pipelines, scores, config, as_of)
 

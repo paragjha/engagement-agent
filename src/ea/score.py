@@ -66,6 +66,21 @@ def _intensity(name: str, value: float) -> float:
     return max(0.0, min(1.0, (value - lo) / (hi - lo)))
 
 
+def intensity(name: str, value: float) -> float:
+    """How saturated this one signal is toward its own firing threshold, in [0, 1].
+
+    Public wrapper around `_intensity` for view code (report.py): a signal's own
+    saturation is derivable purely from its name and raw value, with none of the
+    denominator ambiguity that an exact "+N points of the composite score" figure
+    would have (the composite's total weight depends on whether `last_sentiment` was
+    available for *this* candidate, which isn't reliably recoverable outside
+    `score_pipeline()`). This is the honest number to show instead: not "how many
+    points", but "how strong is this reason on its own terms" - and it can never
+    disagree with the score math, because it's the exact same function.
+    """
+    return _intensity(name, value)
+
+
 def sibling_inbound_index(pipelines: Iterable[Pipeline]) -> dict[str, list[tuple[str, datetime]]]:
     """§4 edge 5: inbound activity on either job counts as engagement for both."""
     index: dict[str, list[tuple[str, datetime]]] = {}

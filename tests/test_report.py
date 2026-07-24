@@ -246,6 +246,22 @@ def test_body_copy_and_links_meet_aa():
     assert _contrast(_token("red-600"), _token("paper-0")) >= 4.5   # the section kick
 
 
+def test_ink_3_captions_meet_aa_on_every_background_they_sit_on(html):
+    """UX audit A11y-17: --ink-3 (every caption, label, eyebrow, table header, footer
+    note on this page) measured 3.22:1 on paper-0 and 3.57:1 on surface-0 - both below
+    the 4.5:1 AA floor for normal-size text, on a product that advertises grayscale/
+    colour-blind-safe accessibility as a feature. Darkened at the token, not per-use,
+    so every caption on the page clears the bar at once and none can be missed.
+    """
+    ratio_paper = _contrast(_token("ink-3"), _token("paper-0"))
+    ratio_surface = _contrast(_token("ink-3"), _token("surface-0"))
+    assert ratio_paper >= 4.5, f"ink-3 on paper-0 is {ratio_paper:.2f}:1"
+    assert ratio_surface >= 4.5, f"ink-3 on surface-0 is {ratio_surface:.2f}:1"
+    # It's still visibly a *muted* tone, not promoted all the way to ink-2/ink-1 -
+    # the fix is "passes AA", not "stop being a caption colour".
+    assert _contrast(_token("ink-3"), _token("ink-1")) > 1.5
+
+
 def test_verdict_is_never_colour_alone(view, html):
     """The system's accessibility rule: hue + a labelled dot + a word.
 
@@ -382,7 +398,10 @@ def test_a_do_not_contact_row_shows_why_it_has_no_draft(pipelines, scores, confi
     row = next(r for r in built["queue"] if (r["candidate_id"], r["job_id"]) == key)
     assert row["draft"] is None
     assert row["blocked_reason"] == "do_not_contact"
-    assert "Blocked in code, not by a prompt" in report.render_dashboard(built)
+    # P2-13: "blocked in code, not by a prompt" was insider language; softened for a
+    # non-technical reader. The guarantee itself is unchanged - do_not_contact is still
+    # enforced in Python (§4 edge 14), just no longer phrased that way in the UI.
+    assert "opted out" in report.render_dashboard(built)
 
 
 def test_a_draft_is_previewed_and_masked(pipelines, scores, config):
@@ -475,3 +494,121 @@ def test_weekly_report_ignores_candidates_who_were_never_flagged(config):
         ])
     view = report.weekly_view([healthy], config, NOW)
     assert (view["rescued"], view["lost"], view["at_risk"]) == ([], [], [])
+
+
+# --- UX audit fixes (2026-07-24) -------------------------------------------
+
+def test_the_row_grid_column_has_min_width_zero(html):
+    """UX audit P0-1: the grid track holding .who/.why had no min-width, so a long
+    nowrap .why line could force the track (and the whole grid) wider than the row,
+    pushing the sparkline off the card's right edge to be sliced by overflow:hidden.
+    Confirmed live: grid columns summed to 919.6px inside an 844px-wide row. The fix
+    is min-width:0 on that grid item so it can actually shrink to the space it has.
+    """
+    assert ".row .info{min-width:0" in html
+
+
+def test_reasons_lead_with_plain_english_not_the_raw_signal_name(view):
+    """UX audit P1-5: the human sentence is the primary line; the raw signal name and
+    ratio are demoted to a muted secondary line (see test_reasons_show_a_bar_and_a_
+    rounded_labelled_figure below)."""
+    red_row = next(r for r in view["queue"] if r["band"] == "red")
+    for reason in red_row["top_reasons"]:
+        assert reason["detail"].strip()
+
+
+def test_reasons_show_a_bar_and_a_rounded_labelled_figure(view, html):
+    """UX audit P0-4/P1-6/P1-7: the same underlying ratio previously appeared as an
+    unrounded, unlabelled float (e.g. 171.09) sitting next to a *different*, correctly
+    computed number in the human sentence (e.g. "29.3 business days"), with nothing
+    explaining they measure related-but-different things. Every weighted signal now
+    gets a rounded (1dp), unit-labelled figure and an intensity bar - both derived
+    from score.intensity(), the exact function score_pipeline() itself uses, so they
+    can never disagree with why the candidate is actually red.
+    """
+    red_row = next(r for r in view["queue"] if r["band"] == "red")
+    weighted = [r for r in red_row["all_reasons"] if r["bar"] is not None]
+    assert weighted, "a red candidate must have at least one weighted (barred) reason"
+    for reason in weighted:
+        assert 0 <= reason["bar"] <= 100
+        # rounded to 1dp, never a bare multi-decimal float like "171.09"
+        assert re.match(r'^-?\d+\.\d ', reason["figure"]) or re.match(r'^-?\d+\.\d$', reason["figure"])
+
+
+def test_the_intensity_bar_cannot_collapse_to_zero_width(html):
+    """Found live at 390px: the signal-name label and the figure label alone can
+    total the full width of a narrow panel, and a plain `flex:1` bar (flex-basis 0%)
+    has nothing left to size into - it silently rendered at 0 width, present in the
+    DOM but invisible. `.meta` must wrap and `.bar` must carry a non-zero flex-basis
+    so the bar always has real width to show, even when it drops to its own line.
+    """
+    assert "flex-wrap:wrap" in html.split(".reasons .meta{")[1][:80]
+    assert ".reasons .bar{flex:1 1 60px" in html
+    assert 'class="bar"><i style=' in html
+
+
+def test_cap_reasons_have_no_bar_they_are_not_weighted_ratios(view):
+    """snoozed/withdrawn/ball_in_court/cold_start are overrides, not weighted signals -
+    score.intensity() has no threshold for them, so they correctly get no bar rather
+    than a misleading one."""
+    from ea.score import THRESHOLDS
+    for row in view["queue"]:
+        for reason in row["all_reasons"]:
+            if reason["signal"] not in THRESHOLDS:
+                assert reason["bar"] is None
+
+
+def test_prose_is_sans_not_mono(html):
+    """UX audit P1-9: the row's plain-English line and the accuracy banner are full
+    sentences a reader has to parse, not data captions - mono is reserved for figures
+    and short labels (the design system's own rule), not paragraphs."""
+    assert ".row .why{color:var(--ink-2);font-size:12.5px;margin-top:4px;font-family:var(--sans)" in html
+    assert ".trust{margin-top:12px" in html and "font-family:var(--sans)" in html.split(".trust{")[1][:120]
+
+
+def test_median_lead_time_is_never_shown_as_a_bare_negative(view):
+    """UX audit P0-2: "-4.6d" reads as "found out 4.6 days too late" to a lay reader,
+    directly undercutting the "we catch them early" pitch. The metric (backtest.py's
+    median_lead_days) is untouched - still negative by construction, still computed
+    the same way - only the *display* changed: a positive days-to-detect figure, plus
+    an explicit, computed "detects sooner/later" sentence, so the number reads for
+    what it actually says instead of against it.
+    """
+    method = view.get("method")
+    if method is None:
+        pytest.skip("no backtest report in this view")
+    lead_row = next(r for r in method["rows"] if "detect" in r["k"].lower())
+    assert not lead_row["engine"].startswith("-")
+    assert not lead_row["baseline"].startswith("-")
+    assert "Median lead time" not in [r["k"] for r in method["rows"]]
+
+
+def test_empty_watch_card_is_muted_not_broken_looking(view, html):
+    """UX audit P2-11: a 0-count card in full saturated colour reads as "this is
+    broken"; muted + a one-line empty state reads as "nothing here, intentionally"."""
+    assert ".stat.is-zero{opacity:.55}" in html
+    if view["summary"]["amber"] == 0:
+        assert "Nothing slowing right now." in html
+    else:
+        assert "Slowing, not gone." in html
+
+
+def test_point_in_time_note_is_surfaced_near_the_data_not_buried(html):
+    """UX audit P2-12: previously only in the sidebar foot, below the fold on any
+    normal-height screen despite being a genuine selling point. Now also sits right
+    under the summary strip, where it's actually seen; the sidebar keeps its copy too."""
+    assert html.count("Point-in-time") >= 2  # sidebar foot AND the surfaced trust-line
+    assert '<p class="trust-line">Point-in-time' in html
+
+
+def test_the_page_title_and_sidebar_caption_agree_with_the_h1(html):
+    """UX audit P2-14: "Going cold" (h1/section/stat card) vs "At-risk queue" (title/
+    sidebar) vs "Act on these" (eyebrow) all described the same bucket without ever
+    saying so consistently. Unified the <title> and sidebar caption to the name the
+    h1/section/stat-card already agreed on; left "Cold" (a verdict pill, a different
+    UI role - see test_verdict_is_never_colour_alone) and "Act on these" (a call-to-
+    action kicker, not a second name for the bucket) as they were.
+    """
+    assert "<title>Going cold - Engagement Agent</title>" in html
+    assert '<div class="ver">Going cold' in html
+    assert "At-risk queue" not in html

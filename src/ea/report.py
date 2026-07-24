@@ -142,6 +142,45 @@ def timeline(pipeline: Pipeline, as_of: datetime) -> list[dict]:
     return rows
 
 
+# A friendly unit for each weighted signal's raw ratio, used only in the reasons
+# panel's muted secondary line - the plain-English sentence in `detail` is always the
+# primary line (P1-5). Signals not listed here (snoozed, withdrawn, ball_in_court,
+# cold_start, no_signals_fired, insufficient_data) are cap/override statements, not
+# weighted ratios, and get no bar or secondary figure - the sentence already says
+# everything they mean.
+_SIGNAL_UNIT = {
+    "days_since_inbound_norm": "&times; their own reply pace",
+    "reply_latency_trend": "&times; their median latency",
+    "stage_dwell_ratio": "&times; the cohort's dwell",
+    "message_length_trend": "of their opening length",
+    "last_sentiment": "risk",
+    "interview_noshow": "",
+}
+
+
+def _annotate_reason(reason: dict) -> dict:
+    """Add a display-only intensity bar and a rounded, unit-labelled figure.
+
+    P0-4/P1-6/P1-7: the raw `value` (a candidate-relative ratio, sometimes > 100) was
+    being shown bare next to a *different*, correctly-computed number in the sentence
+    (a day count, an hour count) with nothing explaining the two are related but not
+    equal. `score.intensity()` re-derives "how strong is this reason" from the exact
+    same function score_pipeline() itself uses, so the bar can never disagree with why
+    the candidate is red - and it needs no knowledge of the composite's denominator
+    (see score.intensity's docstring for why an exact "+N points" figure would).
+    """
+    from ea.score import THRESHOLDS, intensity  # local: report is a consumer of score
+
+    name, value = reason["signal"], reason["value"]
+    if name not in THRESHOLDS:
+        return {**reason, "bar": None, "figure": None}
+    return {
+        **reason,
+        "bar": round(intensity(name, value) * 100),
+        "figure": f"{value:.1f} {_SIGNAL_UNIT.get(name, '')}".strip(),
+    }
+
+
 def days_waiting_on_us(pipeline: Pipeline, as_of: datetime, config: dict) -> float:
     """Business days the candidate has been waiting for *us* to reply."""
     inbound = [e for e in signals.point_in_time(pipeline.events, as_of)
@@ -196,14 +235,15 @@ def build_view(
             history = score_history(pipeline, config, as_of, dwell_by_day,
                                     bundle.get("risk"), bundle.get("snooze")) if with_sparklines else []
             draft = drafts.get(key)
+            annotated = [_annotate_reason(r) for r in score["reasons"]]
             queue.append({
                 **score,
                 "job_title": pipeline.job_title,
                 "stage": stage or pipeline.current_stage,
                 "verdict": VERDICT_WORD[score["band"]],
                 "hue": VERDICT_HUE[score["band"]],
-                "top_reasons": score["reasons"][:2],   # §5: "score + top-2 reasons per row"
-                "all_reasons": score["reasons"],
+                "top_reasons": annotated[:2],   # §5: "score + top-2 reasons per row"
+                "all_reasons": annotated,
                 "timeline": timeline(pipeline, as_of),
                 "sparkline": sparkline_points(history),
                 "history": history,
@@ -257,18 +297,43 @@ def _badge(report: dict | None) -> dict | None:
 
 
 def _method(report: dict | None) -> dict | None:
-    """The backtest, in full, so the badge is checkable rather than a boast."""
+    """The backtest, in full, so the badge is checkable rather than a boast.
+
+    `median_lead_days` (backtest.py) is `ghost_onset - first_red_day`. Silence-based
+    detection can only fire once silence has accumulated, so `first_red_day` is
+    structurally always at or after `ghost_onset` - the value is negative by
+    construction, for every detector, always. That's correct maths, but "Median lead
+    time: -4.6d" reads to a lay audience as "found out 4.6 days too late", the exact
+    opposite of the product's pitch (audit P0-2). The number was never wrong; the
+    label and sign were arguing against the story. Reframed as a positive number of
+    days to detect (smaller is better, matching how a reader's eye already reads
+    numbers), with the win/lose comparison computed from the *same* underlying
+    values, unchanged - only the presentation moved, not the metric (rule: never
+    change what a metric measures to make it read better).
+    """
     if not report:
         return None
     engine, baseline = report["engine"], report["baseline"]
 
-    def lead(value):
-        return "n/a" if value is None else f"{value:+.1f}d"
+    def days_to_detect(value):
+        return "n/a" if value is None else f"{abs(value):.1f}d"
+
+    engine_lead, baseline_lead = engine["median_lead_days"], baseline["median_lead_days"]
+    lead_win = (engine_lead if engine_lead is not None else -1e9) >= \
+               (baseline_lead if baseline_lead is not None else -1e9)
+    speed_advantage = None
+    if engine_lead is not None and baseline_lead is not None:
+        advantage = engine_lead - baseline_lead  # positive = engine detects sooner
+        if advantage > 0.05:
+            speed_advantage = f"detects ghosts {advantage:.1f} days sooner than the naive rule"
+        elif advantage < -0.05:
+            speed_advantage = f"detects ghosts {abs(advantage):.1f} days later than the naive rule"
 
     return {
         "baseline_rule": report["baseline_rule"],
         "excluded": f"{report['company_ghosted_excluded']} company-ghosted, "
                     f"{report['withdrew_excluded']} withdrawn",
+        "speed_advantage": speed_advantage,
         "rows": [
             {"k": "Ghosts caught", "engine": f"{engine['ghosts_flagged']}/{engine['ghosts']}",
              "baseline": f"{baseline['ghosts_flagged']}/{baseline['ghosts']}",
@@ -277,9 +342,9 @@ def _method(report: dict | None) -> dict | None:
              "engine": f"{engine['false_alarm_rate'] * 100:.0f}%",
              "baseline": f"{baseline['false_alarm_rate'] * 100:.0f}%",
              "win": engine["false_alarm_rate"] < baseline["false_alarm_rate"]},
-            {"k": "Median lead time", "engine": lead(engine["median_lead_days"]),
-             "baseline": lead(baseline["median_lead_days"]),
-             "win": (engine["median_lead_days"] or -99) >= (baseline["median_lead_days"] or -99)},
+            {"k": "Time to detect (after a candidate's last reply)",
+             "engine": days_to_detect(engine_lead), "baseline": days_to_detect(baseline_lead),
+             "win": lead_win},
         ],
     }
 
@@ -351,7 +416,17 @@ _STYLE = """
 :root{
   --paper-0:#f4f3ef; --paper-1:#edebe6; --paper-2:#e4e2db;
   --surface-0:#ffffff; --surface-1:#fbfaf8;
-  --ink-1:#191817; --ink-2:#57544e; --ink-3:#8b8780; --ink-4:#b5b1a9;
+  --ink-1:#191817; --ink-2:#57544e; --ink-4:#b5b1a9;
+  /* ink-3 (system default #8b8780) is used for every caption, label and micro-copy on
+     this page - stat labels, section eyebrows, table headers, timestamps, the footer
+     note - none of it decorative, all of it informational. Measured: 3.22:1 on
+     --paper-0 and 3.57:1 on --surface-0, both below the 4.5:1 AA floor for normal-size
+     text (audit A11y-17). The product claims grayscale/colour-blind-safe accessibility
+     as a feature; captions failing AA undercuts that claim directly. Darkened by a
+     uniform 18% (same hue, same "muted" character, just enough less light) until both
+     backgrounds clear 4.5:1 with margin - not a redesign, the smallest change that
+     actually passes. */
+  --ink-3:#716e68;
   --line-1:#e6e4de; --line-2:#d8d5cd; --line-3:#c3bfb6;
   --green-600:oklch(0.55 0.12 155); --green-500:oklch(0.63 0.13 155); --green-100:oklch(0.94 0.04 155);
   --yellow-600:oklch(0.62 0.12 80); --yellow-500:oklch(0.72 0.13 80); --yellow-100:oklch(0.95 0.05 90);
@@ -387,7 +462,7 @@ a:hover{color:var(--accent-500)}
 .side{position:fixed;top:0;left:0;bottom:0;width:264px;background:var(--paper-0);
   border-right:1px solid var(--line-2);display:flex;flex-direction:column;padding:24px 20px;z-index:30}
 .main{margin-left:264px;flex:1;min-width:0}
-.wrap{max-width:940px;margin:0 auto;padding:0 48px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 48px}
 
 /* ---------- sidebar ---------- */
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
@@ -413,7 +488,10 @@ a:hover{color:var(--accent-500)}
 .page-head{padding:44px 0 28px}
 .page-head h1{font-size:40px}
 .page-head .lede{font-size:17px;color:var(--ink-2);margin-top:14px;max-width:620px}
-.sec{padding:52px 0;border-top:1px solid var(--line-2)}
+/* Section headings sit under nothing sticky in this layout (the sidebar is a left
+   rail, not a top bar) - scroll-margin-top is defensive insurance for the in-page
+   nav links regardless, so a heading is never flush with the viewport edge. */
+.sec{padding:52px 0;border-top:1px solid var(--line-2);scroll-margin-top:24px}
 .sec-head{margin-bottom:20px}
 .sec-head .kick{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .sec-head .kick .n{font-family:var(--mono);font-size:12px;color:var(--red-600);font-weight:500}
@@ -433,6 +511,11 @@ a:hover{color:var(--accent-500)}
 .stat.is-yellow .v .n{color:var(--yellow-600)}
 .stat.is-green .v .n{color:var(--green-600)}
 .stat.is-accent .v .n{color:var(--accent-600)}
+/* A zero-count card in full saturated color reads as "this is broken", not "this is
+   good news" - muted here so an empty bucket looks intentional. */
+.stat.is-zero{opacity:.55}
+.stat.is-zero .v .n{color:var(--ink-3)}
+.stat.is-zero .badge{display:none}
 
 /* ---------- badges ---------- */
 /* The dot inherits currentColor, so text and dot darken together and the badge stays
@@ -447,24 +530,42 @@ a:hover{color:var(--accent-500)}
   background:var(--surface-0);color:var(--ink-2);letter-spacing:.04em}
 
 /* ---------- trust ---------- */
+/* Prose (P1-9): this is a full sentence a reader has to parse, not a data caption -
+   mono is reserved for figures and short labels, so this is sans like the rest of
+   the page's body copy. Only the numbers stay bold, not the whole line. */
 .trust{margin-top:12px;padding:14px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:12px;color:var(--ink-2)}
-.trust b{color:var(--ink-1);font-weight:500}
-.trust a{font-size:11px;letter-spacing:.04em}
+  font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+.trust b{color:var(--ink-1);font-weight:600}
+.trust a{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+/* The point-in-time / masking note (P2-12): previously only in the sidebar's foot,
+   which sits below the fold on any normal-height screen - easy to miss, despite being
+   a genuine selling point (compliance-friendly). Surfaced here too, right under the
+   summary strip where it's actually seen; the sidebar keeps its own copy as well. */
+.trust-line{margin-top:10px;font-size:12px;color:var(--ink-3)}
 
 /* ---------- queue ---------- */
 .row{margin-bottom:8px;overflow:hidden}
 .row summary{cursor:pointer;padding:14px 16px;display:grid;
-  grid-template-columns:86px 40px 1fr 220px;gap:16px;align-items:center;list-style:none;min-height:64px}
+  grid-template-columns:86px 40px minmax(0,1fr) 220px;gap:16px;align-items:center;
+  list-style:none;min-height:64px}
 .row summary::-webkit-details-marker{display:none}
 .row summary:hover{background:var(--surface-1)}
 .row[open] summary{border-bottom:1px solid var(--line-1);background:var(--surface-1)}
 .row .score{font-family:var(--mono);font-size:20px;font-weight:500;text-align:right;color:var(--ink-1)}
+/* The grid item wrapping .who + .why: a grid track's default min-width is auto (its
+   content's natural size), not 0 - so a long, unwrapped .why line could demand more
+   room than the minmax(0,1fr) track actually has, forcing the whole grid wider than
+   the row and pushing .spark past the card's right edge to be sliced by the row's
+   own overflow:hidden. min-width:0 here is what lets the track actually shrink to
+   fit, so nothing after it can be pushed off the card. */
+.row .info{min-width:0;overflow:hidden}
 .row .who{font-size:14px;font-weight:600;letter-spacing:-.01em}
 .row .who .meta{font-weight:400;color:var(--ink-3)}
-.row .why{color:var(--ink-2);font-size:12px;margin-top:4px;font-family:var(--mono);
+/* Plain English leads (P1-5): this is prose, not a data label, so it is sans, not
+   mono - mono is reserved for figures and short data captions (see .reasons .s). */
+.row .why{color:var(--ink-2);font-size:12.5px;margin-top:4px;font-family:var(--sans);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .why b{color:var(--ink-1);font-weight:500}
+.row .why b{color:var(--ink-1);font-weight:600}
 .spark{text-align:right}
 .spark .cap{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
 .body{padding:20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--surface-1)}
@@ -479,9 +580,26 @@ a:hover{color:var(--accent-500)}
 .tl li.bulk{opacity:.5}
 .tl time{font-family:var(--mono);font-size:11px;color:var(--ink-3);display:block}
 .tl q{color:var(--ink-2);display:block;font-style:italic}
-.reasons{list-style:none;font-size:12.5px;color:var(--ink-2)}
-.reasons li{padding:6px 0;border-bottom:1px solid var(--line-1)}
+/* Each reason leads with the plain-English sentence (P1-5); the raw signal name and
+   ratio are demoted to a small, muted caption underneath (P0-4/P1-6) instead of
+   sitting unexplained next to a second, different-looking number. The bar is the
+   signal's own saturation toward its firing threshold (score.intensity()) - "how
+   strong is this reason", derivable with no denominator ambiguity, so it can never
+   contradict the composite score the way an invented "+N points" figure risked doing. */
+.reasons{list-style:none;font-size:13px;color:var(--ink-1)}
+.reasons li{padding:8px 0;border-bottom:1px solid var(--line-1)}
 .reasons li:last-child{border-bottom:0}
+.reasons .sentence{line-height:1.45}
+/* flex-wrap + a non-zero flex-basis on .bar: on a narrow panel the two label spans
+   alone can consume the full row width, and a plain flex:1 (basis 0%) bar has
+   nothing left to size into and silently renders at 0 width - found live at 390px,
+   where the signal name + figure totalled exactly the row's width. Wrapping lets the
+   bar drop to its own line instead of being squeezed out of existence. */
+.reasons .meta{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.reasons .bar{flex:1 1 60px;max-width:120px;height:4px;border-radius:99px;background:var(--line-1);overflow:hidden}
+.reasons .bar i{display:block;height:100%;border-radius:99px;background:var(--ink-3)}
+.reasons.is-red .bar i{background:var(--red-500)}
+.reasons.is-yellow .bar i{background:var(--yellow-500)}
 .reasons .s{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
   color:var(--ink-3);display:block}
 
@@ -532,16 +650,17 @@ a:hover{color:var(--accent-500)}
   .main{margin-left:0}
   .wrap{padding:0 20px}
   .page-head h1{font-size:32px}
-  .row summary{grid-template-columns:86px 40px 1fr;row-gap:8px}
+  .row summary{grid-template-columns:86px 40px minmax(0,1fr);row-gap:8px}
   .spark{display:none}
   .body{grid-template-columns:1fr}
+  .reasons .bar{max-width:80px}
 }
 """
 
 _DASHBOARD = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>At-risk queue - Engagement Agent</title>
+<title>Going cold - Engagement Agent</title>
 <style>{{ style }}</style>
 </head><body>
 <div class="shell">
@@ -551,7 +670,7 @@ _DASHBOARD = """<!doctype html>
       <div class="mark">EA</div>
       <div class="name">Engagement<br>Agent</div>
     </div>
-    <div class="ver">At-risk queue &middot; {{ view.as_of.strftime('%d %b %Y') }}</div>
+    <div class="ver">Going cold &middot; {{ view.as_of.strftime('%d %b %Y') }}</div>
     <nav class="nav">
       <a href="#cold"><span class="idx">01</span><span class="lbl">Going cold</span>
         <span class="n">{{ view.summary.red }}</span></a>
@@ -583,11 +702,11 @@ _DASHBOARD = """<!doctype html>
           <span class="badge red"><span class="dot"></span>Cold</span></div>
         <div class="c">Quiet, and the ball is in their court.</div>
       </div>
-      <div class="card stat is-yellow">
+      <div class="card stat is-yellow {{ 'is-zero' if view.summary.amber == 0 }}">
         <div class="k">Watch</div>
         <div class="v"><span class="n">{{ view.summary.amber }}</span>
           <span class="badge yellow"><span class="dot"></span>Watch</span></div>
-        <div class="c">Slowing, not gone.</div>
+        <div class="c">{{ 'Nothing slowing right now.' if view.summary.amber == 0 else 'Slowing, not gone.' }}</div>
       </div>
       <div class="card stat is-accent">
         <div class="k">Waiting on you</div>
@@ -601,6 +720,10 @@ _DASHBOARD = """<!doctype html>
         <div class="c">Responding at their normal pace.</div>
       </div>
     </div>
+
+    <p class="trust-line">Point-in-time: every number above reflects only what was known on the
+      day it is dated. Emails, phone numbers and licence numbers are masked on this page; the
+      source data is untouched.</p>
 
     {% if view.badge %}
     <div class="card trust">
@@ -626,11 +749,11 @@ _DASHBOARD = """<!doctype html>
         <summary>
           <span class="badge {{ row.hue }}"><span class="dot"></span>{{ row.verdict }}</span>
           <span class="score">{{ row.score }}</span>
-          <span>
+          <span class="info">
             <span class="who">{{ row.candidate_id }}
               <span class="meta">&middot; {{ row.job_title }} &middot; {{ row.stage }}</span></span>
             {% for reason in row.top_reasons %}
-            <span class="why"><b>{{ reason.signal.replace('_', ' ') }}</b> &mdash; {{ reason.detail }}</span>
+            <span class="why">{{ reason.detail }}</span>
             {% endfor %}
           </span>
           <span class="spark">
@@ -662,10 +785,18 @@ _DASHBOARD = """<!doctype html>
           </div>
           <div>
             <h4>Why {{ row.score }}</h4>
-            <ul class="reasons">
+            <ul class="reasons is-{{ row.hue }}">
               {% for reason in row.all_reasons %}
-              <li><span class="s">{{ reason.signal.replace('_', ' ') }} &middot; {{ reason.value }}</span>
-                {{ reason.detail }}</li>
+              <li>
+                <div class="sentence">{{ reason.detail }}</div>
+                {% if reason.bar is not none %}
+                <div class="meta">
+                  <span class="s">{{ reason.signal.replace('_', ' ') }}</span>
+                  <span class="bar"><i style="width:{{ reason.bar }}%"></i></span>
+                  <span class="s">{{ reason.figure|safe }}</span>
+                </div>
+                {% endif %}
+              </li>
               {% endfor %}
             </ul>
             <h4>Next step &mdash; {{ row.recommended_action.replace('_', ' ') }}</h4>
@@ -677,8 +808,13 @@ _DASHBOARD = """<!doctype html>
               <pre>{{ row.draft.body }}</pre>
             </div>
             {% elif row.blocked_reason %}
-            <p class="note">No draft: <b>{{ row.blocked_reason.replace('_', ' ') }}</b>.
-              Blocked in code, not by a prompt.</p>
+            <p class="note">{{ {
+              "do_not_contact": "No draft: this candidate opted out. Never contacted, no exceptions.",
+              "withdrew": "No draft: they already withdrew. That's an answer, not a ghost.",
+              "ball_in_company_court": "No draft: they're waiting on a reply from us, not the other way round.",
+              "nudge_cap_reached": "No draft: already nudged the maximum number of times. Handed to a person instead.",
+              "too_soon": "No draft: nudged too recently. Give it a few more days."
+            }.get(row.blocked_reason, "No draft: blocked (" + row.blocked_reason.replace('_', ' ') + ").") }}</p>
             {% else %}
             <p class="note">No nudge recommended.</p>
             {% endif %}
@@ -735,6 +871,9 @@ _DASHBOARD = """<!doctype html>
           </tbody>
         </table>
       </div>
+      {% if view.method.speed_advantage %}
+      <p class="trust-line" style="margin-top:14px">This engine {{ view.method.speed_advantage }}.</p>
+      {% endif %}
       <p class="foot-note" style="padding-bottom:0">
         Excluded from these figures: {{ view.method.excluded }} &mdash; neither is a candidate ghost.
       </p>

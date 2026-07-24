@@ -331,3 +331,75 @@ Timed end-to-end through the actual `api/index.py` entrypoint: **2.7s, 79KB, zer
 Linked from the upload page's footer too, so `/demo` is discoverable from either entry point.
 241 tests passing (5 new, including one that monkeypatches `llm.judge` to raise if ever called
 without `?live=1` - the route's core safety property, enforced, not just asserted by inspection).
+
+## Post-build — UX audit fix pass (2026-07-24)
+
+A UX audit of the deployed `/demo` (17 findings, P0/P1/P2/accessibility) came back before a
+demo to a non-technical founder. Verified each claim against the live DOM/code before fixing
+anything - some diagnoses were exactly right, some needed correction, one was wrong outright.
+
+**Confirmed and fixed.** (P0-1) Row content clipped on the right: the grid track holding
+`.who`/`.why` had no `min-width:0`, so a long nowrap `.why` line forced the track (and the whole
+grid) past the row's width - measured live, 919.6px of grid columns inside an 844px row. Fixed
+with `min-width:0` on the item; also found and fixed a second collapse this exposed on mobile
+(the intensity bar's `flex:1` had nothing left to size into on a narrow panel and silently
+rendered at 0 width - fixed with `flex-wrap` + a non-zero flex-basis). (P0-2) "Median lead time
+-4.6d" read as "found out too late", arguing against the pitch; the metric was never wrong
+(`ghost_onset - first_red_day` is structurally negative for any silence-based detector, always) -
+only the label and sign were fighting the story. Reframed as a positive "time to detect" figure
+plus a computed "detects ghosts 1.8 days sooner than the naive rule" sentence, metric untouched.
+(P0-4/P1-6/P1-7) The same signal showed three genuinely different, all-correct numbers (a day
+count, a ratio, an hour count) with nothing differentiating them. Rather than invent an exact
+"+N points" contribution figure - which turned out to be **not reliably reconstructible** outside
+`score_pipeline()`, since the composite's denominator depends on whether `last_sentiment` was
+available for that specific candidate - added `score.intensity()`, a public wrapper with zero
+denominator ambiguity, and used it to draw a bar showing each signal's own strength. Every
+reason now leads with its plain-English sentence, rounded (1dp) and unit-labelled secondary
+figure demoted below it (P1-5/P1-6 in the same pass). (P1-9) Full sentences (`.trust`'s banner,
+`.row .why`) were set in mono, reserved for figures/labels per the design system's own rule -
+switched to sans. (A11y-17) `--ink-3`, used for every caption/label/table-header/footnote on the
+page, measured 3.22:1/3.57:1 against its two backgrounds - both below the 4.5:1 AA floor, on a
+product whose pitch explicitly claims grayscale/colour-blind-safe accessibility. Darkened at the
+token (18% uniform scale) so every usage clears AA at once, verified against the same OKLCH→sRGB
+contrast harness built for the badges earlier. (P2-11/12/13/14) Muted the empty "Watch" card
+instead of leaving it looking broken at zero; surfaced the point-in-time/masking note near the
+data instead of only in the sidebar's foot (below the fold on any normal screen); softened
+"Blocked in code, not by a prompt" to plain language for every `blocked_reason`, not just the one
+the audit spotted; unified the page `<title>` and sidebar caption to "Going cold", matching the
+h1/section/stat-card.
+
+**The real fix for P1-8 (Iris shown cold despite an agreed snooze).** `/demo`'s `live=False`
+default (deliberate, from the earlier Vercel timeout work) meant snooze detection - an LLM job -
+never ran, so she read red every time, directly undercutting the "we suppress agreed pauses"
+pitch in front of the one audience it mattered most for. The fix is not "call the LLM live by
+default" (reintroduces the exact 52-call timeout risk `live=False` was built to avoid) and not
+"hardcode her as green" (fabricating a score is out of bounds). Instead: ran the real sentiment
+pass once against the actual demo set with a working Groq key, checked in the genuine output as
+`demo/sentiment_fixture.json` (Iris's "traveling till the 20th" snooze_hint really was detected:
+2026-06-20), and `/demo`'s default path now loads that fixture instead of calling the LLM at all.
+Zero runtime calls, zero timeout risk, and Iris is correctly green - not faked, just durably
+cached instead of ephemerally. `app.py` gained `load_demo_sentiment_fixture()`; `?live=1` still
+calls the LLM for real when someone wants to check that path specifically.
+
+**Confirmed correct, deliberately not changed.** (A11y-15) The audit asked for `<div>` +
+`role="button"` + `aria-expanded` + JS. Tested directly: native `<details>/<summary>` is already
+keyboard-focusable (`tabIndex: 0`), toggles on Enter/Space with no script, and carries an implicit
+ARIA "button" role per the W3C HTML-AAM spec, honoured by every major screen reader. Converting to
+a hand-rolled button+JS toggle would have been a **regression** - it breaks the page's deliberate
+zero-JavaScript design (`report.py`'s own docstring: "there is no script for a browser to block")
+for no accessibility gain the native element didn't already have. Verified this empirically before
+declining the literal suggestion, rather than either blindly implementing or blindly dismissing it.
+
+**Ambiguous, applied the safe fix regardless.** (P0-3) Nav links updating the URL hash without
+scrolling reproduced with a real mouse click in this session's browser-automation harness, but
+`target.scrollIntoView()` and keyboard scrolling both worked fine on the same page - a pattern
+more consistent with the harness intercepting synthetic navigation than a real page bug. Could not
+fully disambiguate from inside the tooling. Applied `scroll-margin-top` on section targets anyway
+(zero-risk, standard practice, already had `scroll-behavior:smooth`); flagged the ambiguity rather
+than claim a live-verified root cause I don't actually have. Worth one manual click-through in a
+real browser to close out.
+
+All fixes verified against the actual DOM with the same measurement technique that caught the
+original bugs (`getBoundingClientRect`, `scrollWidth`/`clientWidth`, live contrast harness), at
+both 1600px and 390px. 253 tests passing (1 skipped: the lead-time reframe test correctly no-ops
+on a view built without a backtest report).
