@@ -310,3 +310,34 @@ def test_demo_badge_cites_the_full_gold_set_not_just_the_quested_subset(client):
 
 def test_demo_is_linked_from_the_upload_page(client):
     assert '/demo' in client.get("/").text
+
+
+def test_demo_scores_as_of_the_gold_sets_reference_date_not_its_own_subset(client):
+    """The demo pipelines are a *subset* of the 60-candidate gold set, so their own
+    last event lands earlier than the documented 2026-06-15. Scoring from that earlier
+    date would print different badge numbers here than PITCH_NOTES.md's static table -
+    a live page visibly disagreeing with the leave-behind doc during a demo.
+    """
+    html = client.get("/demo").text
+    assert "04 Jun 2026" not in html, "as_of drifted back to the demo subset's own last event"
+    assert "15 Jun 2026" in html
+
+
+def test_demo_badge_is_the_real_deterministic_only_number_not_the_pitch_notes_figure(client):
+    """PITCH_NOTES.md's "3% false alarms, -5.6d lead" was measured WITH live sentiment
+    across all 184 gold-set messages. `/demo` deliberately runs sentiment_index=None
+    (rule: never let the badge risk a timeout), and the weights in config/signals.yaml
+    were tuned assuming sentiment IS normally available - so a deterministic-only run
+    on the same weights is a genuinely different, still-passing number: 15/15 caught,
+    6% false alarms (2/33) vs the naive rule's 91%, -4.6d median lead.
+
+    Pinned to what this exact code path actually produces, not to PITCH_NOTES.md's
+    separately-documented, live-sentiment figure - showing a number the badge can't
+    presently prove would be exactly the kind of drift this project has been careful
+    to avoid everywhere else.
+    """
+    html = client.get("/demo").text
+    assert "<b>15/15</b> ghosts" in html
+    assert "<b>6%</b>" in html
+    assert "<b>91%</b>" in html
+    assert "-4.6d" in html

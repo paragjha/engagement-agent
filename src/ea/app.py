@@ -25,6 +25,7 @@ from pydantic import ValidationError
 from ea import nudge as nudge_module
 from ea import report, sentiment
 from ea.backtest import run_backtest
+from ea.generate import NOW as GOLD_SET_NOW
 from ea.schemas import Pipeline
 from ea.score import DEFAULT_CONFIG_PATH, REPO_ROOT, load_config, load_pipelines, score_all
 
@@ -256,13 +257,25 @@ def demo(live: bool = Query(default=False, description="use a live LLM key if on
     is configured in Vercel and you've confirmed the timing is fine for your plan tier.
 
     The backtest badge is computed live, for real, on every request - but only over
-    the deterministic signals (no LLM, no network, matching what `--backtest-dir`
-    already proves offline), so it can never quietly drift from what the code actually
-    produces the way a hardcoded number could.
+    the deterministic signals (no LLM, no network), so it can never quietly drift from
+    what the code actually produces the way a hardcoded number could. It will *not*
+    match PITCH_NOTES.md's "3% false alarms, -5.6d lead": that figure was measured
+    with live sentiment across all 184 gold-set messages, and config/signals.yaml's
+    weights were tuned assuming sentiment is normally available - so leaving it out
+    here is a genuinely different (still-passing) number, not a bug. This route shows
+    what it can actually prove without a network call, not what a fully-live run once
+    proved elsewhere.
+
+    `as_of` is pinned to the gold set's own reference date (`ea.generate.NOW`), not
+    derived from the demo subset's last event the way an uploaded export would be:
+    the demo pipelines are a *subset* of the 60-candidate gold set, so their own last
+    event lands earlier, and scoring from that earlier date instead of the documented
+    2026-06-15 would show different numbers here than in PITCH_NOTES.md and
+    DEMO_SCRIPT.md - a live demo page that visibly disagrees with the leave-behind doc.
     """
     pipelines = load_pipelines(DEMO_PIPELINES_DIR)
     config = load_config(DEFAULT_CONFIG_PATH)
-    as_of = _latest_event(pipelines)
+    as_of = GOLD_SET_NOW
 
     index = sentiment.judge_dataset(pipelines) if live else None
     scores = score_all(pipelines, as_of, config, index)
